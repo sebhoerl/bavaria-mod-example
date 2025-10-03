@@ -72,6 +72,13 @@ java -cp ... org.eqasim.core.simulation.modes.feeder_drt.utils.AdaptConfigForFee
 - You can select specific stops by passing `--access-egress-transit-stop-ids XYZABC52`
 - As usual, these things can also be modified in the generated `config.xml`, have a look in the documentation above for the right format
 
+## Choice model
+
+If you look in the `bavaria-mod` branch of `eqasim-java`, you will see that there is a `BavariaDrtUtilityEstimator` and a `BavariaDrtCostModel`. They are already registered in the choice model and use, because they are set into the config using the `AdaptConfigForDrt` script above (see in the SLURM script).
+
+- Right now, `BavariaDrtCostModel` always returns zero. No specific cost model has been implemented.
+- Right now, `BavariaDrtUtilityEstimator` delegates back to the default `DrtUtilityEstimator`. See there for the components that are valued (travel time, waiting time, access/egress time, cost, asc). These values can be configured in the `drt` field of the standard `ModeParameters` (and thus as well in the `BavariaModeParameters`). However, right now all the parameters remain at their default values, which is zero. So effectively, right now, each DRT trip obtains a utility of zero.
+
 ## Use case example
 
 I tested all of this on our SLURM cluster, the run scripts are attached here.
