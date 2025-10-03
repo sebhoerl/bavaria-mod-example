@@ -25,7 +25,9 @@ mamba run --live-stream -n tum java -Xmx20g \
   org.eqasim.core.simulation.modes.drt.utils.AdaptConfigForDrt \
   --input-config-path data/cut_config.xml \
   --output-config-path data/cut_config_with_drt.xml \
-  --vehicles-paths data/fleet.xml
+  --vehicles-paths data/fleet.xml \
+  --estimators BavariaDrtUtilityEstimator \
+  --cost-models BavariaDrtCostModel
 
 # run the drt simulation and save output in output/drt_default
 mamba run --live-stream -n tum java -Xmx20g \
